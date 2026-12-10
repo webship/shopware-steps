@@ -268,7 +268,9 @@ when it fails.
   refused, and the net price field keeps its error after the price comes in, so the step waits for the net price.
 - The gross price field's accessible name runs on into the labels of the other price fields ("Price (gross)* Purchase
   price (gross) List price (gross) …"): the step finds it by the start of its name.
-- The search box of the administration opens its own results over the list: the step closes them.
+- On a list, the administration's search bar filters the list as the words are typed (the list's address takes them
+  as its `term`). Enter would open the first entry of the bar's own panel, "Frequently used", which after some use is
+  another module (Products): the step never presses it, waits for the address, and closes the panel.
 - The cart panel loses its accessible name when it reloads after a change; the steps find it by its class.
 - A variant's option is an image or a label over a hidden radio: the step clicks the label, as a person does, and the
   shop loads the variant's page.

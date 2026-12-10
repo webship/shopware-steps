@@ -160,19 +160,18 @@ Then(/^the administration menu should( not)? offer "([^"]*)"$/, async function (
  */
 When(/^(I |we )*search the administration list for "([^"]*)"$/, async function (pronounCase, words) {
   const box = this.page.locator('.sw-search-bar__input, input[type="search"]').first();
-  // A list that is still drawing its page may draw the search bar again and empty it; Enter on an empty box would
-  // open the first "Frequently used" entry instead. So the words are typed again until the box holds them.
-  const typed = await h.until(async () => {
+  // On a list, the search bar filters the list as the words are typed: the list's address takes them as its "term"
+  // and the list is asked for again. Enter is not pressed: it opens the first entry of the bar's own panel
+  // ("Frequently used"), which may be another module. A list still drawing its page may draw the bar again and
+  // empty it, so the words are typed again until the address holds them.
+  const term = (u) => new URL(String(u).replace('#', '')).searchParams.get('term');
+  const filtered = await h.until(async () => {
     if ((await box.inputValue().catch(() => '')) !== words) await box.fill(words).catch(() => {});
-    await h.settle(this.page);
-    return (await box.inputValue().catch(() => '')) === words ? 'yes' : '';
-  }, h.WAIT.element);
-  if (!typed) throw h.failure(this.page, `The search box of the list does not hold "${words}".`, { hint: 'The list page may not have finished loading; open the list first.' });
-  await Promise.all([
-    this.page.waitForResponse((r) => /\/api\/search\//.test(r.url()), { timeout: h.WAIT.request }).catch(() => null),
-    box.press('Enter'),
-  ]);
-  // The search box also opens its own results under it, over the list: closed, as a person would.
+    await this.page.waitForURL((u) => term(u) === words, { timeout: 3000 }).catch(() => {});
+    return term(this.page.url()) === words ? 'yes' : '';
+  }, h.WAIT.page);
+  if (!filtered) throw h.failure(this.page, `The list did not take the search "${words}".`, { found: `the search box holds "${await box.inputValue().catch(() => '')}"`, hint: 'Open the list first; the search bar of a list filters that list.' });
+  // The bar also opens its own panel under it, over the list: closed, as a person would.
   await box.press('Escape').catch(() => {});
   await box.blur().catch(() => {});
   await this.page.locator('.sw-search-bar__results').waitFor({ state: 'hidden', timeout: h.WAIT.element }).catch(() => {});
