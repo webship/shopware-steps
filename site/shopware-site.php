@@ -93,6 +93,14 @@ function delete_all(string $token, string $entity, array $ids): int
     if (!$ids) {
         return 0;
     }
+    // An account of the administration is deleted by its own route: the sync route refuses the entity "user" to a
+    // token of the scope "write user-verified".
+    if ($entity === 'user') {
+        foreach ($ids as $id) {
+            call('DELETE', "/api/user/{$id}", null, $token);
+        }
+        return count($ids);
+    }
     $payload = array_map(fn ($id) => ['id' => $id], $ids);
     call('POST', '/api/_action/sync', [['action' => 'delete', 'entity' => $entity, 'payload' => $payload]], $token);
     return count($ids);
