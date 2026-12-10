@@ -160,7 +160,14 @@ Then(/^the administration menu should( not)? offer "([^"]*)"$/, async function (
  */
 When(/^(I |we )*search the administration list for "([^"]*)"$/, async function (pronounCase, words) {
   const box = this.page.locator('.sw-search-bar__input, input[type="search"]').first();
-  await box.fill(words);
+  // A list that is still drawing its page may draw the search bar again and empty it; Enter on an empty box would
+  // open the first "Frequently used" entry instead. So the words are typed again until the box holds them.
+  const typed = await h.until(async () => {
+    if ((await box.inputValue().catch(() => '')) !== words) await box.fill(words).catch(() => {});
+    await h.settle(this.page);
+    return (await box.inputValue().catch(() => '')) === words ? 'yes' : '';
+  }, h.WAIT.element);
+  if (!typed) throw h.failure(this.page, `The search box of the list does not hold "${words}".`, { hint: 'The list page may not have finished loading; open the list first.' });
   await Promise.all([
     this.page.waitForResponse((r) => /\/api\/search\//.test(r.url()), { timeout: h.WAIT.request }).catch(() => null),
     box.press('Enter'),

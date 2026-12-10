@@ -263,7 +263,15 @@ async function goAdmin(page, world, route) {
   } else {
     await go(page, url(world, `/admin#${r}`));
   }
-  await adminReady(page);
+  const state = await adminReady(page);
+  // While it boots, the administration may still move to a route of its own (the one a session last stood on):
+  // then the route is asked for again, once the application is ready to follow it.
+  const there = () => String(page.url()).includes(`#${r.split('?')[0]}`) || /#\/sw\/privilege\/error|#\/login/.test(String(page.url()));
+  if (state !== 'login' && !there()) {
+    await page.evaluate((hash) => { window.location.hash = hash; }, `#${r}`);
+    await page.waitForURL(() => there(), { timeout: WAIT.page }).catch(() => {});
+    await adminReady(page);
+  }
 }
 
 /** Fill in the administration's login form with a user name and a password, and send it. It asserts nothing. */
