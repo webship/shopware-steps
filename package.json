@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/shopware-steps",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Cucumber step definitions for Shopware 6, the open-source e-commerce platform (Community Edition), a pack for webship-js (Playwright and Cucumber): signing in to the storefront and to the administration and the refusals, categories, listing filters and sorting, search and its suggestions, product pages and variants, the cart and promotion codes, a guest's checkout, payment and shipping methods, the order and its confirmation email, the customer account, and the administration's lists, product and promotion forms, order status, customer details and the access a role has. What a scenario makes is removed at its end.",
   "main": "tests/step-definitions/shopware-helpers.js",
   "files": [
