@@ -325,6 +325,10 @@ The logo is the Shopware mark from [Simple Icons](https://simpleicons.org) 16.37
 `#189EFF` Simple Icons gives. Shopware and its logo are trademarks of shopware AG; the logo is shown only to name the
 software the pack tests, and is not covered by the pack's licence.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
