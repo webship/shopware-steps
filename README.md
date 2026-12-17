@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/shopware-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/shopware-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/shopware-steps) · [GitHub](https://github.com/webship/shopware-steps) · [Issues](https://github.com/webship/shopware-steps/issues) · [Changelog](https://github.com/webship/shopware-steps/blob/2.0.x/CHANGELOG.md) · [Docs](https://webship.co/docs/webship-js/2.0.x/shopware-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing Shopware 6, the open-source e-commerce platform (its Community Edition, MIT),
 with [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js. The pack covers what people do in a shop and in its administration:
@@ -161,6 +165,16 @@ npx cucumber-js tests/features/cart.feature                    # one feature
 CUCUMBER_TAGS=@checkout npx cucumber-js                        # one tag
 ```
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/shopware-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-shopware`](https://webship.co/docs/webship-workspace/1.0.x/plugins/shopware) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-shopware#install).
+
 ## Steps
 
 Each step's JSDoc in [`tests/step-definitions/`](tests/step-definitions) gives five ways to write it and what it says
@@ -275,6 +289,18 @@ when it fails.
 - A variant's option is an image or a label over a hidden radio: the step clicks the label, as a person does, and the
   shop loads the variant's page.
 - The search suggests from the third letter, and loosely: "main prod" also suggests "Variant product".
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Shopware (the build makes them with its own tools).
+
+| User | Role in Shopware | What they can do |
+| --- | --- | --- |
+| `administrator` | administrator | Everything |
+| `editor` | ACL role Catalogue editor (custom) | Products only |
+| `customer` | customer | Storefront account |
+
+Roles as Shopware documents them: https://docs.shopware.com/en/shopware-6-en/settings/system/user
 
 ## Test users
 
